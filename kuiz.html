@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuiz Alat Pertuturan</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* BACKGROUND SAMA */
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+/* CONTAINER */
+.container{
+    width:350px;
+    padding:25px;
+    border-radius:20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    color:white;
+    animation:fadeIn 1s ease;
+}
+
+/* TITLE */
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* SOALAN */
+.question{
+    margin-bottom:15px;
+}
+
+/* PILIHAN */
+.option{
+    display:block;
+    margin:5px 0;
+    padding:8px;
+    background: rgba(255,255,255,0.2);
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.option:hover{
+    background: rgba(255,255,255,0.35);
+}
+
+/* BUTTON */
+.btn{
+    width:100%;
+    margin-top:15px;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background: linear-gradient(135deg, #4facfe, #00c6ff);
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+.btn:active{
+    transform:scale(0.95);
+}
+
+/* RESULT */
+#result{
+    text-align:center;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Kuiz</h1>
+
+<form id="quizForm">
+
+<div class="question">
+<p>1. Apakah alat pertuturan utama?</p>
+<label class="option"><input type="radio" name="q1" value="a"> Mata</label>
+<label class="option"><input type="radio" name="q1" value="b"> Lidah</label>
+<label class="option"><input type="radio" name="q1" value="c"> Tangan</label>
+</div>
+
+<div class="question">
+<p>2. Bibir termasuk alat pertuturan?</p>
+<label class="option"><input type="radio" name="q2" value="a"> Ya</label>
+<label class="option"><input type="radio" name="q2" value="b"> Tidak</label>
+</div>
+
+<div class="question">
+<p>3. Alat pertuturan pasif ialah?</p>
+<label class="option"><input type="radio" name="q3" value="a"> Lidah</label>
+<label class="option"><input type="radio" name="q3" value="b"> Gigi</label>
+<label class="option"><input type="radio" name="q3" value="c"> Paru-paru</label>
+</div>
+
+<button type="button" class="btn" onclick="checkAnswer()">Hantar Jawapan</button>
+<button type="button" class="btn" onclick="window.location.href='pilihan.html'">Kembali</button>
+
+</form>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function checkAnswer(){
+    let score = 0;
+
+    let q1 = document.querySelector('input[name="q1"]:checked');
+    let q2 = document.querySelector('input[name="q2"]:checked');
+    let q3 = document.querySelector('input[name="q3"]:checked');
+
+    if(q1 && q1.value === "b") score++;
+    if(q2 && q2.value === "a") score++;
+    if(q3 && q3.value === "b") score++;
+
+    document.getElementById("result").innerHTML =
+        "Markah anda: " + score + " / 3";
+}
+
+</script>
+
+</body>
+</html>
